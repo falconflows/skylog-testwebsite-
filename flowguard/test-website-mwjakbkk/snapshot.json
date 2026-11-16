@@ -1,0 +1,709 @@
+{
+  "flowguard_export_version": 1,
+  "exported_at": "2026-11-16T13:28:06.250Z",
+  "source": "connector-reported",
+  "project": {
+    "id": "test-website-mwjakbkk",
+    "name": "Test website",
+    "environment": "production"
+  },
+  "connector": {
+    "status": "connected",
+    "last_heartbeat_at": "2026-11-16T13:24:54.617+00:00",
+    "last_sync_at": "2026-11-16T13:24:54.617+00:00"
+  },
+  "application": {
+    "error_count": 0,
+    "http_status": 200,
+    "response_time_ms": 145,
+    "availability_status": "up"
+  },
+  "database": {
+    "database_status": "up",
+    "last_checked_at": "2026-11-16T13:24:52.765Z",
+    "connectivity_check": true,
+    "failed_operations_count": 0
+  },
+  "schema": {
+    "version": "2728ffc4d93d1508",
+    "tables": [
+      {
+        "name": "attendance",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "day",
+            "type": "date",
+            "nullable": true
+          },
+          {
+            "name": "present",
+            "type": "boolean",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          }
+        ]
+      },
+      {
+        "name": "awards",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "awarded_on",
+            "type": "date",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          }
+        ]
+      },
+      {
+        "name": "competencies",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": []
+      },
+      {
+        "name": "departments",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "nullable": false
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": []
+      },
+      {
+        "name": "employee_skills",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "skill_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "level",
+            "type": "integer",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          },
+          {
+            "column": "skill_id",
+            "references": "skills.id"
+          }
+        ]
+      },
+      {
+        "name": "employees",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "full_name",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "email",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "role",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "department_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "hired_on",
+            "type": "date",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 2,
+        "relationships": [
+          {
+            "column": "department_id",
+            "references": "departments.id"
+          }
+        ]
+      },
+      {
+        "name": "feedback",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "from_name",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "comment",
+            "type": "text",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          }
+        ]
+      },
+      {
+        "name": "goals",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          }
+        ]
+      },
+      {
+        "name": "kpi_scores",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "kpi_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "value",
+            "type": "numeric",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          },
+          {
+            "column": "kpi_id",
+            "references": "kpis.id"
+          }
+        ]
+      },
+      {
+        "name": "kpis",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "target",
+            "type": "numeric",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": []
+      },
+      {
+        "name": "performance_reviews",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "cycle_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "score",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "notes",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp with time zone",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 2,
+        "relationships": [
+          {
+            "column": "cycle_id",
+            "references": "review_cycles.id"
+          },
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          }
+        ]
+      },
+      {
+        "name": "project_assignments",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "project_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "role",
+            "type": "text",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          },
+          {
+            "column": "project_id",
+            "references": "projects.id"
+          }
+        ]
+      },
+      {
+        "name": "projects",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "text",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": []
+      },
+      {
+        "name": "promotions",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "new_role",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "promoted_on",
+            "type": "date",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          }
+        ]
+      },
+      {
+        "name": "review_cycles",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "nullable": false
+          },
+          {
+            "name": "starts_on",
+            "type": "date",
+            "nullable": true
+          },
+          {
+            "name": "ends_on",
+            "type": "date",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": []
+      },
+      {
+        "name": "salaries",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "amount",
+            "type": "numeric",
+            "nullable": true
+          },
+          {
+            "name": "effective_on",
+            "type": "date",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          }
+        ]
+      },
+      {
+        "name": "skills",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": []
+      },
+      {
+        "name": "training_enrollments",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "training_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "completed",
+            "type": "boolean",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          },
+          {
+            "column": "training_id",
+            "references": "trainings.id"
+          }
+        ]
+      },
+      {
+        "name": "trainings",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "hours",
+            "type": "integer",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": []
+      },
+      {
+        "name": "warnings",
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "employee_id",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "reason",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "issued_on",
+            "type": "date",
+            "nullable": true
+          }
+        ],
+        "rls_enabled": true,
+        "policy_count": 1,
+        "relationships": [
+          {
+            "column": "employee_id",
+            "references": "employees.id"
+          }
+        ]
+      }
+    ]
+  },
+  "storage": {
+    "status": "up",
+    "buckets": [],
+    "last_checked_at": "2026-11-16T13:24:53.041Z"
+  },
+  "capabilities": [
+    {
+      "capability": "app_health",
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "capability": "database_health",
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "capability": "schema_inventory",
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "capability": "storage_inventory",
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "capability": "events",
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "capability": "database_backup",
+      "status": "verified",
+      "detail": null
+    },
+    {
+      "capability": "storage_backup",
+      "status": "verified",
+      "detail": null
+    }
+  ],
+  "recent_events": [
+    {
+      "type": "connector.test",
+      "occurred_at": "2026-11-16T13:24:54.918+00:00"
+    }
+  ],
+  "backups": {
+    "status": "unverified",
+    "note": "No backup data has been received and verified by FlowGuard."
+  }
+}
